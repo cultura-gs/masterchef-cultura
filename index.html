@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
+  #misPuntos{text-align:center}
   /* Manual de identidad MasterChef Cultura */
   :root{
     --oro:#D4AF37; --champan:#C5A059; --bronce:#9A6E24; --negro:#141414;
@@ -294,7 +295,35 @@ function pantallaEnviado(env) {
         <li>No cierres la sesión: la tabla de posiciones se revelará en pantalla.</li>
         <li>Los 3 primeros lugares suben al balcón y pasan a la siguiente ronda.</li>
       </ol>
+    </div>
+    <div class="panel" id="misPuntos" style="margin-top:16px">
+      <div class="kicker">Tus Lucy Points · Primera ronda</div>
+      <p class="sub" style="margin-top:6px">Aparecerán aquí cuando el jurado cierre la cocina.</p>
     </div></div>`;
+  consultarMisPuntos(env);
+}
+
+/* Muestra al participante sus Lucy Points, su posición y su tiempo cuando la prueba se cierra (cerrarPrueba) */
+async function consultarMisPuntos(env) {
+  const norm = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+  try {
+    const r = await fetch(API + '?action=ranking&t=' + Date.now());
+    const d = await r.json();
+    if (d && d.abierta === false) {
+      const caja = document.getElementById('misPuntos');
+      if (!caja) return;
+      const yo = (d.ranking || []).find(x => norm(x.nombre) === norm(env.nombre));
+      caja.innerHTML = yo
+        ? `<div class="kicker">Tus Lucy Points · Primera ronda</div>
+           <div style="font-size:56px;font-weight:800;color:var(--oro);line-height:1.1;margin:8px 0">${yo.puntos.toLocaleString('es-MX')}</div>
+           <p class="sub">Lugar ${yo.pos} de ${d.ranking.length} · ${yo.aciertos} de 5 aciertos · ${fmtTiempo(yo.tiempoMs)}</p>
+           <p class="nota">Estos Lucy Points son tuyos y se suman a tu marcador de la jornada.</p>`
+        : `<div class="kicker">Tus Lucy Points · Primera ronda</div>
+           <p class="sub" style="margin-top:6px">No encontramos tu registro en la tabla. Acércate al equipo de Cultura para revisarlo.</p>`;
+      return;
+    }
+  } catch (e) { /* sin conexión: se vuelve a consultar */ }
+  setTimeout(() => consultarMisPuntos(env), 15000);
 }
 
 /* ══════════════════════ Tabla de posiciones (para proyectar) ══════════════════════ */
