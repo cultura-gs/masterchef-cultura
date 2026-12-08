@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MasterChef Cultura · Prueba de conocimiento</title>
+<link rel="icon" href="logo-cultura.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  /* Manual de identidad MasterChef Cultura */
+  :root{
+    --oro:#D4AF37; --champan:#C5A059; --bronce:#9A6E24; --negro:#141414;
+    --madera:#4A2B1D; --marfil:#F7F4EC; --tenue:#DAD3C4; --panel:rgba(27,26,24,.93);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--negro)} html,body{min-height:100%}
+  body{font-family:'Montserrat',Arial,sans-serif;color:var(--marfil);background:var(--negro) url('fondo.jpg') center/cover fixed;
+       -webkit-font-smoothing:antialiased;line-height:1.45}
+  body::before{content:"";position:fixed;top:0;right:0;width:min(60vw,640px);height:min(40vw,380px);background:url('puntos.png') top right/contain no-repeat;opacity:.85;pointer-events:none;z-index:0}
+  .top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+  .top img{height:34px;display:block}
+  .top .der{display:flex;align-items:center;gap:12px}
+  .top .sep{width:1px;height:34px;background:var(--champan)}
+  main{position:relative;z-index:1;width:100%;max-width:760px;margin:0 auto;padding:8px 20px 48px}
+  main.ancho{max-width:1320px}
+  .kicker{color:var(--champan);font-weight:700;font-size:12px;letter-spacing:.28em;text-transform:uppercase}
+  h1{color:var(--oro);font-weight:800;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(28px,6vw,46px);line-height:1.08;margin:6px 0 10px}
+  h2{color:var(--marfil);font-weight:700;font-size:clamp(18px,3.6vw,22px);line-height:1.35}
+  .sub{color:var(--tenue);font-style:italic;font-size:15px}
+  .panel{background:var(--panel);border:1.5px solid var(--champan);border-radius:12px;box-shadow:0 8px 22px rgba(0,0,0,.55);padding:22px}
+  .panel .cab{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:12px;margin-bottom:16px;border-bottom:1px solid rgba(197,160,89,.45)}
+  .logo-centro{display:block;width:min(46vw,210px);margin:6px auto 18px}
+  .ficha{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+  .ficha div{border:1px solid rgba(197,160,89,.5);border-radius:10px;padding:12px 8px;text-align:center;background:rgba(20,20,20,.55)}
+  .ficha b{display:block;color:var(--oro);font-size:24px;font-weight:800;line-height:1.1}
+  .ficha span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--tenue);font-weight:600}
+  ol.pasos{list-style:none;counter-reset:p;margin:6px 0 4px}
+  ol.pasos li{counter-increment:p;display:flex;gap:12px;align-items:flex-start;margin:10px 0;font-size:15px;color:var(--tenue)}
+  ol.pasos li::before{content:counter(p);flex:0 0 28px;height:28px;border-radius:50%;background:var(--oro);color:var(--negro);font-weight:800;display:grid;place-items:center;font-size:14px}
+  label{display:block;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--champan);margin:18px 0 8px}
+  input[type=text]{width:100%;font:inherit;font-size:17px;color:var(--marfil);background:rgba(20,20,20,.85);border:1.5px solid rgba(197,160,89,.6);border-radius:10px;padding:14px 16px;outline:none}
+  input[type=text]:focus{border-color:var(--oro);box-shadow:0 0 0 3px rgba(212,175,55,.22)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:inherit;font-weight:800;font-size:15px;letter-spacing:.1em;text-transform:uppercase;
+       color:var(--negro);background:linear-gradient(180deg,#F6E3A1 0%,#D4AF37 45%,#9A6E24 100%);border:1px solid #F3DC8E;border-radius:999px;padding:15px 28px;cursor:pointer;
+       box-shadow:0 4px 14px rgba(0,0,0,.45);transition:transform .08s ease,filter .15s ease}
+  .btn:hover{filter:brightness(1.06)} .btn:active{transform:translateY(1px)}
+  .btn[disabled]{filter:grayscale(.7) brightness(.6);cursor:not-allowed}
+  .btn.sec{background:transparent;color:var(--oro);border:1.5px solid var(--champan);box-shadow:none}
+  .btn.full{width:100%;margin-top:20px}
+  .nota{font-size:13px;color:var(--tenue);margin-top:12px;text-align:center}
+  .error{color:#F3DC8E;background:rgba(154,110,36,.25);border:1px solid var(--bronce);border-radius:10px;padding:12px 14px;margin-top:14px;font-size:14px}
+  /* Prueba */
+  .barra{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+  .progreso{display:flex;gap:8px}
+  .progreso i{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--bronce);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px;color:var(--bronce)}
+  .progreso i.resp{border-color:var(--oro);color:var(--oro)}
+  .progreso i.act{background:var(--oro);border-color:var(--oro);color:var(--negro)}
+  .reloj{font-weight:800;font-size:22px;letter-spacing:.06em;color:var(--marfil);border:1.5px solid var(--oro);border-radius:999px;padding:6px 16px;background:rgba(20,20,20,.8);font-variant-numeric:tabular-nums}
+  .reloj.alerta{color:var(--negro);background:var(--oro);animation:latido 1s infinite}
+  @keyframes latido{50%{transform:scale(1.06)}}
+  .opciones{display:grid;gap:12px;margin-top:18px}
+  .opt{display:flex;gap:14px;align-items:flex-start;text-align:left;font:inherit;font-size:15.5px;color:var(--marfil);background:rgba(20,20,20,.72);
+       border:1.5px solid rgba(197,160,89,.45);border-radius:10px;padding:14px 16px;cursor:pointer;transition:border-color .12s,background .12s}
+  .opt:hover{border-color:var(--champan)}
+  .opt .letra{flex:0 0 32px;height:32px;border-radius:50%;border:1.5px solid var(--champan);color:var(--oro);display:grid;place-items:center;font-weight:800;font-size:14px;margin-top:-3px}
+  .opt.sel{border-color:var(--oro);background:rgba(212,175,55,.15)}
+  .opt.sel .letra{background:var(--oro);color:var(--negro);border-color:var(--oro)}
+  .nav{display:flex;justify-content:space-between;gap:12px;margin-top:22px}
+  .nav .btn{flex:1;max-width:260px;padding:14px 12px;font-size:14px;letter-spacing:.06em}
+  .nav .btn:only-child,.nav .btn+.btn{margin-left:auto}
+  .cintillo{display:inline-block;transform:skewX(-16deg);background:var(--negro);border:2px solid var(--oro);box-shadow:6px 6px 0 var(--bronce);padding:8px 22px}
+  .cintillo>span{display:inline-block;transform:skewX(16deg);font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--marfil)}
+  .cintillo em{font-style:normal;color:var(--oro)}
+  .centro{text-align:center}
+  .medalla{width:120px;display:block;margin:8px auto 14px}
+  .giro{width:46px;height:46px;border-radius:50%;border:4px solid rgba(197,160,89,.3);border-top-color:var(--oro);margin:18px auto;animation:g 1s linear infinite}
+  @keyframes g{to{transform:rotate(360deg)}}
+  /* Tabla de posiciones (vista para proyectar) */
+  .tablero{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:center;min-height:calc(100vh - 140px)}
+  .qr{background:var(--marfil);padding:16px;border-radius:12px;display:inline-block;border:4px solid var(--oro)}
+  .qr img,.qr canvas{display:block;width:260px!important;height:260px!important}
+  .liga{font-size:15px;color:var(--oro);word-break:break-all;margin-top:12px;font-weight:600}
+  .contador b{display:block;font-size:96px;line-height:1;color:var(--oro);font-weight:800}
+  .contador span{font-size:15px;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
+  .liston{position:relative;display:block;width:min(640px,92%);margin:6px auto 26px;padding:16px 10px;text-align:center;font-weight:800;font-size:clamp(20px,2.6vw,30px);letter-spacing:.08em;
+          color:var(--negro);background:linear-gradient(180deg,#F6E3A1 0%,#D4AF37 40%,#9A6E24 75%,#C5A059 100%);border-radius:4px;box-shadow:0 6px 16px rgba(0,0,0,.5)}
+  .liston::before,.liston::after{content:"";position:absolute;top:14px;width:46px;height:100%;background:var(--bronce);z-index:-1}
+  .liston::before{left:-34px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,30% 50%)}
+  .liston::after{right:-34px;clip-path:polygon(0 0,100% 0,70% 50%,100% 100%,0 100%)}
+  .podio{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:22px;align-items:end;max-width:1100px;margin:0 auto}
+  .lugar{text-align:center;padding:20px 16px 22px}
+  .lugar.p1{transform:translateY(-18px);border-width:2.5px;border-color:var(--oro)}
+  .lugar .pos{font-size:15px;letter-spacing:.22em;font-weight:800;color:var(--champan);text-transform:uppercase}
+  .lugar img{width:86px;margin:10px auto;display:block}
+  .lugar.p1 img{width:110px}
+  .lugar .nom{font-size:clamp(17px,1.8vw,24px);font-weight:800;color:var(--marfil);min-height:2.6em;display:flex;align-items:center;justify-content:center}
+  .lugar .pts{font-size:clamp(26px,3vw,40px);font-weight:800;color:var(--oro);line-height:1.1;margin-top:6px}
+  .lugar .pts small{font-size:13px;letter-spacing:.14em;color:var(--champan);display:block}
+  .lugar .det{font-size:13px;color:var(--tenue);margin-top:6px}
+  .balcon{display:block;width:min(560px,70%);margin:14px auto 0;opacity:.95}
+  .resto{max-width:1100px;margin:28px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:10px 22px}
+  .fila{display:grid;grid-template-columns:48px 1fr auto auto;gap:14px;align-items:center;background:rgba(20,20,20,.75);border:1px solid rgba(197,160,89,.4);border-radius:10px;padding:10px 16px;font-size:16px}
+  .fila .n{font-weight:800;color:var(--champan)} .fila .p{font-weight:800;color:var(--oro)} .fila .t{color:var(--tenue);font-variant-numeric:tabular-nums}
+  .controles{position:fixed;bottom:28px;right:150px;display:flex;gap:10px;z-index:5;opacity:.25;transition:opacity .2s}
+  .controles:hover{opacity:1}
+  .controles .btn{padding:10px 16px;font-size:12px}
+  .esquina{position:fixed;width:110px;height:110px;background:url('ornamento.png') center/contain no-repeat;opacity:.9;pointer-events:none;z-index:0}
+  @media (max-width:860px){.tablero{grid-template-columns:1fr}.podio{grid-template-columns:1fr}.lugar.p1{transform:none;order:-1}.resto{grid-template-columns:1fr}}
+  @media (max-width:480px){.ficha b{font-size:20px}.panel{padding:18px}.top img{height:28px}.progreso i{width:26px;height:26px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <img src="logo-gs.png" alt="Grupo Salinas">
+  <div class="der"><img src="logo-tva.png" alt="TV Azteca"><span class="sep"></span><img src="logo-masterchef.png" alt="MasterChef"></div>
+</header>
+<main id="app"></main>
+
+<script>
+/* ════════════════════════════════════════════════════════════════
+   1) Pega aquí la URL de tu aplicación web de Apps Script (termina en /exec)
+   ════════════════════════════════════════════════════════════════ */
+const API = 'https://script.google.com/macros/s/AKfycbzVpD4IAxazVFIfAfDBYhF9josNfh-ciGKWVcFkBMUtUhXk0IW-vE3GNSU4n0TbtB1m5g/exec';
+
+const CLAVE_ESTADO = 'mcc_prueba_v1';
+const CLAVE_ENVIADO = 'mcc_enviado_v1';
+const app = document.getElementById('app');
+const vista = new URLSearchParams(location.search).get('vista');
+let S = null;          // estado de la prueba en curso
+let relojId = null;
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const guardar = () => { try { localStorage.setItem(CLAVE_ESTADO, JSON.stringify(S)); } catch (e) {} };
+const leer = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+const borrar = k => { try { localStorage.removeItem(k); } catch (e) {} };
+const LETRAS = ['A', 'B', 'C', 'D', 'E'];
+function mezclar(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function fmtTiempo(ms) { const s = ms / 1000, m = Math.floor(s / 60); return m + ':' + (s - m * 60).toFixed(1).padStart(4, '0'); }
+const hora = iso => new Date(iso).toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+
+if (API.indexOf('PEGA_AQUI') === 0) {
+  app.innerHTML = `<div class="panel centro"><h2>Falta configurar la página</h2><p class="sub" style="margin-top:8px">Pega la URL de Apps Script en la constante <b>API</b> del archivo index.html.</p></div>`;
+} else if (vista === 'ranking') {
+  iniciarTablero();
+} else {
+  iniciarParticipante();
+}
+
+/* ══════════════════════ Vista del participante ══════════════════════ */
+function iniciarParticipante() {
+  const enviado = leer(CLAVE_ENVIADO);
+  if (enviado) return pantallaEnviado(enviado);
+  const previo = leer(CLAVE_ESTADO);
+  if (previo && previo.folio && previo.preguntas) {
+    S = previo;
+    if (S.enviando || restante() <= 0) return enviar(true);
+    return pantallaPregunta();
+  }
+  pantallaInicio();
+}
+
+function pantallaInicio(msg) {
+  app.innerHTML = `
+    <img class="logo-centro" src="logo-cultura.png" alt="MasterChef Cultura">
+    <div class="centro"><div class="kicker">Reto MasterChef · Fase 1 de 5</div><h1>Prueba de conocimiento</h1>
+    <p class="sub">Todos cocinan con los mismos ingredientes: cultura, programas culturales y el sello del área.</p></div>
+    <div class="ficha"><div><b>5</b><span>preguntas</span></div><div><b>5:00</b><span>minutos</span></div><div><b>1,100</b><span>Lucy Points en juego</span></div></div>
+    <div class="panel">
+      <div class="cab"><div><div class="kicker">Reglas de la cocina</div><h2>Antes de encender la estufa</h2></div></div>
+      <ol class="pasos">
+        <li>Escribe tu nombre completo, tal como quieres que aparezca en la tabla de posiciones.</li>
+        <li>Al presionar «Comenzar la prueba», el reloj inicia: tienes 5 minutos para contestar las 5 preguntas.</li>
+        <li>Elige una opción en cada pregunta; puedes regresar y cambiar tus respuestas antes de enviar.</li>
+        <li>Cada pregunta vale Lucy Points según su dificultad. Gana quien suma más puntos; en caso de empate, quien respondió en menor tiempo.</li>
+        <li>Si el reloj llega a cero, tus respuestas se envían en automático.</li>
+      </ol>
+      <label for="nombre">Nombre completo</label>
+      <input type="text" id="nombre" maxlength="80" autocomplete="name" placeholder="Nombre y apellidos">
+      ${msg ? `<div class="error">${esc(msg)}</div>` : ''}
+      <button class="btn full" id="comenzar">Comenzar la prueba</button>
+      <p class="nota">Solo se permite un envío por persona.</p>
+    </div>`;
+  const inp = document.getElementById('nombre'), btn = document.getElementById('comenzar');
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') btn.click(); });
+  btn.onclick = async () => {
+    const nombre = inp.value.replace(/\s+/g, ' ').trim();
+    if (nombre.length < 3 || nombre.indexOf(' ') < 0) return pantallaInicio('Escribe tu nombre y al menos un apellido.');
+    btn.disabled = true; btn.textContent = 'Un momento…';
+    try {
+      const r = await fetch(API + '?action=preguntas');
+      const d = await r.json();
+      if (d.error) return pantallaInicio(d.error);
+      S = { nombre, folio: d.folio, limiteSeg: d.limiteSeg || 300, inicio: Date.now(), idx: 0, answers: {},
+            preguntas: d.preguntas.map(q => ({ n: q.n, texto: q.texto, opts: mezclar(q.opts) })) };
+      guardar();
+      pantallaPregunta();
+    } catch (e) {
+      pantallaInicio('No fue posible conectar con el servidor. Revisa tu conexión e intenta de nuevo.');
+    }
+  };
+}
+
+function restante() { return S.limiteSeg * 1000 - (Date.now() - S.inicio); }
+
+function arrancarReloj() {
+  clearInterval(relojId);
+  const pinta = () => {
+    const ms = restante(), el = document.getElementById('reloj');
+    if (ms <= 0) { clearInterval(relojId); return enviar(true); }
+    if (el) { const s = Math.ceil(ms / 1000); el.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); el.classList.toggle('alerta', s <= 30); }
+  };
+  pinta(); relojId = setInterval(pinta, 250);
+}
+
+function pantallaPregunta() {
+  const q = S.preguntas[S.idx], total = S.preguntas.length, ultima = S.idx === total - 1;
+  const faltan = S.preguntas.filter(p => !S.answers['q' + p.n]).length;
+  app.innerHTML = `
+    <div class="barra">
+      <div class="progreso">${S.preguntas.map((p, i) => `<i class="${i === S.idx ? 'act' : (S.answers['q' + p.n] ? 'resp' : '')}">${i + 1}</i>`).join('')}</div>
+      <div class="reloj" id="reloj">5:00</div>
+    </div>
+    <div class="panel">
+      <div class="cab"><div class="kicker">Pregunta ${S.idx + 1} de ${total}</div><div class="kicker" style="letter-spacing:.12em">${esc(S.nombre)}</div></div>
+      <h2>${esc(q.texto)}</h2>
+      <div class="opciones">${q.opts.map((o, i) => `<button class="opt ${S.answers['q' + q.n] === o.id ? 'sel' : ''}" data-id="${o.id}"><span class="letra">${LETRAS[i]}</span><span>${esc(o.t)}</span></button>`).join('')}</div>
+      <div class="nav">
+        <button class="btn sec" id="ant" ${S.idx === 0 ? 'style="visibility:hidden"' : ''}>Anterior</button>
+        ${ultima ? `<button class="btn" id="env" ${faltan ? 'disabled' : ''}>Enviar al jurado</button>` : `<button class="btn" id="sig">Siguiente</button>`}
+      </div>
+      ${ultima && faltan ? `<p class="nota">Te ${faltan === 1 ? 'falta 1 pregunta' : 'faltan ' + faltan + ' preguntas'} por contestar.</p>` : ''}
+    </div>`;
+  app.querySelectorAll('.opt').forEach(b => b.onclick = () => { S.answers['q' + q.n] = b.dataset.id; guardar(); pantallaPregunta(); });
+  const ant = document.getElementById('ant'), sig = document.getElementById('sig'), env = document.getElementById('env');
+  if (ant) ant.onclick = () => { S.idx--; guardar(); pantallaPregunta(); };
+  if (sig) sig.onclick = () => { S.idx++; guardar(); pantallaPregunta(); };
+  if (env) env.onclick = () => enviar(false);
+  arrancarReloj();
+}
+
+async function enviar(porTiempo) {
+  clearInterval(relojId);
+  if (!S.duracionMs) S.duracionMs = Math.min(Date.now() - S.inicio, S.limiteSeg * 1000 + 30000);
+  S.enviando = true; guardar();
+  const cuerpo = JSON.stringify({ nombre: S.nombre, folio: S.folio, answers: S.answers, duracionMs: S.duracionMs });
+  const esperas = [0, 1500, 3000, 5000, 8000, 12000];
+  for (let i = 0; i < esperas.length; i++) {
+    app.innerHTML = `<div class="panel centro"><div class="kicker">${porTiempo ? '¡Tiempo! Manos arriba' : 'Emplatado'}</div>
+      <h2 style="margin-top:8px">Enviamos tu receta al jurado…</h2><div class="giro"></div>
+      ${i ? `<p class="nota">La cocina está muy concurrida. Intento ${i + 1} de ${esperas.length}; no cierres esta página.</p>` : ''}</div>`;
+    if (esperas[i]) await new Promise(r => setTimeout(r, esperas[i] + Math.random() * 1200));
+    try {
+      // Se envía como text/plain para que el navegador no haga la consulta previa (CORS) que Apps Script no admite
+      const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: cuerpo });
+      const d = await r.json();
+      if (d.ok) {
+        const env = { nombre: S.nombre, submittedAt: d.submittedAt };
+        try { localStorage.setItem(CLAVE_ENVIADO, JSON.stringify(env)); } catch (e) {}
+        borrar(CLAVE_ESTADO);
+        return pantallaEnviado(env);
+      }
+      if (!d.reintentar) return pantallaErrorEnvio(d.error || 'No fue posible registrar tu envío.');
+    } catch (e) { /* problema de red: se reintenta */ }
+  }
+  pantallaErrorEnvio('No logramos conectar con el servidor. Revisa tu conexión y vuelve a intentar.');
+}
+
+function pantallaErrorEnvio(msg) {
+  const porNombre = /nombre/i.test(msg);
+  app.innerHTML = `<div class="panel">
+      <div class="kicker">Algo se quemó en la cocina</div><h2 style="margin-top:6px">Tu envío no se registró</h2>
+      <div class="error">${esc(msg)}</div>
+      ${porNombre ? `<label for="nombre">Nombre completo</label><input type="text" id="nombre" maxlength="80" value="${esc(S.nombre)}">` : ''}
+      <button class="btn full" id="reint">Volver a enviar</button>
+      <p class="nota">Tus respuestas siguen guardadas en este dispositivo.</p></div>`;
+  document.getElementById('reint').onclick = () => {
+    const inp = document.getElementById('nombre');
+    if (inp) { S.nombre = inp.value.replace(/\s+/g, ' ').trim(); guardar(); }
+    enviar(false);
+  };
+}
+
+function pantallaEnviado(env) {
+  app.innerHTML = `
+    <img class="medalla" src="medalla.png" alt="">
+    <div class="centro"><div class="kicker">Receta entregada</div><h1>¡Manos arriba!</h1>
+    <div class="cintillo" style="margin:10px 0 18px"><span>${esc(env.nombre)} <em>· En la mesa del jurado</em></span></div>
+    <div class="panel" style="text-align:left">
+      <ol class="pasos">
+        <li>Tus respuestas llegaron a la cocina a las ${hora(env.submittedAt)}.</li>
+        <li>No cierres la sesión: la tabla de posiciones se revelará en pantalla.</li>
+        <li>Los 3 primeros lugares suben al balcón y pasan a la siguiente ronda.</li>
+      </ol>
+    </div></div>`;
+}
+
+/* ══════════════════════ Tabla de posiciones (para proyectar) ══════════════════════ */
+function iniciarTablero() {
+  document.querySelector('main').classList.add('ancho');
+  ['top:70px;left:14px', 'top:70px;right:14px;transform:rotate(90deg)', 'bottom:14px;right:14px;transform:rotate(180deg)', 'bottom:14px;left:14px;transform:rotate(270deg)']
+    .forEach(st => { const d = document.createElement('div'); d.className = 'esquina'; d.style.cssText = st; document.body.appendChild(d); });
+  const ligaParticipantes = location.origin + location.pathname;
+  let revelado = false, datos = null;
+
+  const ctl = document.createElement('div'); ctl.className = 'controles';
+  ctl.innerHTML = `<button class="btn sec" id="bPant">Pantalla completa</button><button class="btn" id="bRev">Revelar posiciones</button>`;
+  document.body.appendChild(ctl);
+  const bRev = document.getElementById('bRev');
+  const alternar = () => { revelado = !revelado; bRev.textContent = revelado ? 'Ocultar posiciones' : 'Revelar posiciones'; pinta(); };
+  bRev.onclick = alternar;
+  document.getElementById('bPant').onclick = () => { if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {}); else document.exitFullscreen(); };
+  document.addEventListener('keydown', e => { if (e.key === 'r' || e.key === 'R') alternar(); if (e.key === 'f' || e.key === 'F') document.getElementById('bPant').click(); });
+
+  function pinta() {
+    const total = datos ? datos.total : 0;
+    if (!revelado) {
+      app.innerHTML = `<div class="tablero">
+        <div>
+          <div class="kicker">Reto MasterChef · Fase 1 de 5</div><h1 style="font-size:clamp(34px,4.6vw,64px)">Prueba de conocimiento</h1>
+          <p class="sub" style="font-size:18px;margin-bottom:22px">Escanea el código, escribe tu nombre y que empiece la cocina.</p>
+          <div class="ficha" style="max-width:560px"><div><b>5</b><span>preguntas</span></div><div><b>5:00</b><span>minutos</span></div><div><b>1,100</b><span>Lucy Points</span></div></div>
+          <div class="panel contador" style="max-width:560px;display:flex;align-items:center;gap:22px"><b id="cuenta">${total}</b><span>Recetas recibidas<br><small style="letter-spacing:.08em;color:var(--tenue);text-transform:none;font-weight:500">${datos && datos.abierta === false ? 'La prueba está cerrada' : 'La cocina está abierta'}</small></span></div>
+        </div>
+        <div class="centro"><div class="qr" id="qr"></div><div class="liga">${esc(ligaParticipantes)}</div></div>
+      </div>`;
+      if (window.QRCode) new QRCode(document.getElementById('qr'), { text: ligaParticipantes, width: 260, height: 260, colorDark: '#141414', colorLight: '#F7F4EC', correctLevel: QRCode.CorrectLevel.M });
+      return;
+    }
+    const rk = datos ? datos.ranking : [];
+    const top = rk.slice(0, 3), resto = rk.slice(3, 15);
+    const tarjeta = (x, cls, etiqueta) => x ? `<div class="panel lugar ${cls}"><div class="pos">${etiqueta}</div><img src="medalla.png" alt="">
+        <div class="nom">${esc(x.nombre)}</div><div class="pts">${x.puntos.toLocaleString('es-MX')}<small>Lucy Points</small></div>
+        <div class="det">${x.aciertos} de 5 aciertos · ${fmtTiempo(x.tiempoMs)}</div></div>` : `<div class="panel lugar ${cls}"><div class="pos">${etiqueta}</div><div class="nom" style="color:var(--bronce)">Lugar disponible</div></div>`;
+    app.innerHTML = `
+      <div class="centro"><div class="kicker">Tabla de posiciones · ${total} ${total === 1 ? 'receta recibida' : 'recetas recibidas'}</div></div>
+      <div class="liston">SUBEN AL BALCÓN</div>
+      <div class="podio">${tarjeta(top[1], 'p2', '2.º lugar')}${tarjeta(top[0], 'p1', '1.er lugar')}${tarjeta(top[2], 'p3', '3.er lugar')}</div>
+      <img class="balcon" src="balcon.png" alt="">
+      ${resto.length ? `<div class="resto">${resto.map(x => `<div class="fila"><span class="n">${x.pos}</span><span>${esc(x.nombre)}</span><span class="p">${x.puntos.toLocaleString('es-MX')}</span><span class="t">${fmtTiempo(x.tiempoMs)}</span></div>`).join('')}</div>` : ''}`;
+  }
+
+  async function consulta() {
+    try { const r = await fetch(API + '?action=ranking&t=' + Date.now()); datos = await r.json(); } catch (e) {}
+    const c = document.getElementById('cuenta');
+    if (!revelado && c && datos) c.textContent = datos.total; else pinta();
+  }
+  pinta(); consulta(); setInterval(consulta, 5000);
+}
+</script>
+</body>
+</html>
